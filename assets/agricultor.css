@@ -1,0 +1,93 @@
+/* Herramienta de campo: cifras enormes, mucho contraste, se lee al sol */
+:root { --marca: #33431b; --marca-2: #47592a; --suave: #e6ebd8; --fondo: #eef1e6; --tinta: #161c0b; --tinta-2: #48503a; --tinta-3: #6a725b; --regla: #cfd6bf; --g2: #98a184; --radio: 6px; --g-hueco: #e6ebd8; }
+body { font: 500 18px/1.4 "Barlow", system-ui, sans-serif; }
+h1, h2, h3 { font-weight: 700; line-height: 1.12; }
+.cab { background: var(--marca); color: #fff; }
+.cab > div, .cuerpo { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+.cab > div:first-child { display: flex; align-items: baseline; gap: 6px 24px; flex-wrap: wrap; padding-top: 20px; padding-bottom: 14px; }
+.cab h1 { font-size: 30px; }
+.cab p { color: #d3dcbf; }
+/* tablero de lonja */
+.cab > .lonja { max-width: none; padding: 0; }
+.lonja { display: flex; overflow-x: auto; gap: 1px; background: #1f2a0f; scrollbar-width: thin; scrollbar-color: #6b7d49 #1f2a0f; }
+.lonja button { flex: 0 0 auto; display: grid; grid-template-columns: 38px auto; column-gap: 10px; align-items: center; border: 0; background: var(--marca); color: #fff; text-align: left; padding: 10px 18px 11px 12px; min-width: 152px; }
+.lonja .foto { width: 38px; height: 38px; grid-row: 1 / span 2; }
+.lonja span { font-size: 16px; line-height: 1.2; white-space: nowrap; }
+.lonja b { font: 700 21px/1.1 "Barlow Condensed"; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lonja b i { font-style: normal; font-weight: 600; font-size: 17px; margin-left: 7px; }
+.lonja .s { color: #b6e07a; } .lonja .b { color: #ffb59a; }
+.lonja button:hover { background: var(--marca-2); }
+.lonja button[aria-pressed="true"] { background: var(--fondo); color: var(--tinta); }
+.lonja button[aria-pressed="true"] .s { color: #2f6b12; } .lonja button[aria-pressed="true"] .b { color: var(--sube); }
+.lonja :focus-visible { outline-color: var(--etiqueta); outline-offset: -4px; }
+
+.cuerpo { padding-top: 30px; padding-bottom: 70px; }
+.arriba { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 0; background: #fff; border-radius: 6px; overflow: hidden; }
+.hoy { padding: 28px 32px 26px; }
+.hoy h2 { font-size: 21px; color: var(--tinta-2); font-weight: 600; }
+.hoy .cifra { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; font: 700 104px/0.95 "Barlow Condensed"; margin: 6px 0 10px; font-variant-numeric: tabular-nums; }
+.hoy .cifra small { font-size: 34px; font-weight: 600; color: var(--tinta-2); }
+.cambios { display: flex; flex-wrap: wrap; gap: 4px 26px; margin-bottom: 16px; }
+.sb { color: #2f6b12; font-weight: 700; } .bj { color: var(--sube); font-weight: 700; }
+/* la negociación */
+.trato { background: var(--marca); color: #fff; padding: 28px 32px 30px; }
+.trato h2 { font-size: 32px; }
+.entradas { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+.entradas label > span { display: block; color: #d3dcbf; margin-bottom: 5px; font-size: 17px; }
+.mete { display: flex; align-items: center; background: #fff; border-radius: 6px; color: var(--tinta); overflow: hidden; }
+.mete input { width: 100%; min-width: 0; border: 0; padding: 10px 4px 10px 14px; font: 700 38px/1 "Barlow Condensed"; background: none; }
+.mete input:focus { outline: 0; } .mete:focus-within { outline: 4px solid var(--etiqueta); }
+.mete small { padding-right: 12px; color: var(--tinta-2); white-space: nowrap; }
+.dictamen { margin-top: 22px; }
+.dictamen strong { display: block; font: 700 44px/1.02 "Barlow Condensed"; }
+.dictamen .malo { color: #ffc2ac; } .dictamen .bueno { color: #c8ee90; }
+.dictamen p { margin-top: 8px; font-size: 19px; color: #eef3e2; }
+.regleta { position: relative; height: 74px; margin: 20px 4px 0; }
+.regleta .via { position: absolute; left: 0; right: 0; top: 34px; height: 12px; background: #6b7d49; }
+.regleta .m { position: absolute; top: 24px; width: 6px; height: 32px; margin-left: -3px; background: #fff; }
+.regleta .m.o { background: var(--etiqueta); width: 14px; margin-left: -7px; }
+.regleta span { position: absolute; font-size: 16px; white-space: nowrap; transform: translateX(-50%); }
+.regleta .a { top: 0; } .regleta .z { top: 56px; color: #d3dcbf; }
+.trato button { margin-top: 24px; border: 0; background: var(--etiqueta); color: #000; font-weight: 700; font-size: 19px; border-radius: 6px; padding: 14px 22px; }
+.trato button:hover { background: #ffe24d; }
+.trato :focus-visible { outline-color: #fff; }
+
+.bloque { margin-top: 48px; }
+.bloque h2 { font-size: 32px; max-width: 26ch; text-wrap: balance; }
+.bloque > p, .bloque .sub { color: var(--tinta-2); margin-top: 6px; max-width: 62ch; }
+.dos { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+.blanco { background: #fff; border-radius: 6px; padding: 22px 24px; margin-top: 16px; }
+.graf text { font-size: 14px; } .graf .fin { font-size: 15px; }
+.euro { display: flex; height: 76px; margin-top: 18px; font: 700 30px/1 "Barlow Condensed"; }
+.euro div { display: flex; align-items: center; padding: 0 14px; background: #b9c3a3; min-width: 0; overflow: hidden; white-space: nowrap; }
+.euro div:first-child { background: var(--etiqueta); color: #000; flex: none; }
+.euro div:last-child { flex: 1; justify-content: flex-end; }
+.tienda li { display: grid; grid-template-columns: 30px 1fr auto auto; gap: 14px; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--regla); }
+.tienda .logo { width: 30px; height: 30px; }
+.tienda b { font: 700 24px/1 "Barlow Condensed"; font-variant-numeric: tabular-nums; }
+.tienda small { color: var(--tinta-2); font-size: 16px; min-width: 88px; text-align: right; }
+.meses { display: flex; align-items: flex-end; gap: 8px; height: 210px; margin-top: 20px; }
+.meses div { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; height: 100%; text-align: center; font-size: 16px; }
+.meses i { display: block; background: #b9c3a3; margin: 4px 0 6px; }
+.meses .mejor i { background: var(--marca); } .meses .mejor { font-weight: 700; }
+.meses b { font: 600 19px/1 "Barlow Condensed"; }
+.elige { display: inline-flex; gap: 10px; align-items: center; margin-top: 14px; }
+.elige select { border: 2px solid var(--marca); border-radius: 6px; background: #fff; padding: 9px 12px; font-weight: 600; }
+.mapa { max-width: 540px; }
+.papel h3 { font-size: 20px; margin: 20px 0 6px; }
+.papel table td { padding: 8px 0; border-bottom: 1px solid var(--regla); } .papel td:last-child { text-align: right; font-weight: 700; }
+.papel .fin { color: var(--tinta-2); font-size: 15px; margin-top: 16px; }
+.papel button { border: 0; background: var(--marca); color: #fff; font-weight: 700; border-radius: 6px; padding: 13px 22px; margin-top: 18px; }
+@media (max-width: 900px) {
+  .arriba, .dos { grid-template-columns: minmax(0, 1fr); }
+  .trato { order: -1; }
+  .cuerpo { padding: 0 0 60px; }
+  .arriba { border-radius: 0; }
+  .bloque { padding: 0 16px; }
+  .hoy, .trato { padding: 22px 16px; }
+  .hoy .cifra { font-size: 82px; } .cab > div:first-child { padding: 14px 16px 12px; } .cab h1 { font-size: 26px; }
+  .trato h2, .bloque h2 { font-size: 28px; } .dictamen strong { font-size: 38px; }
+  .blanco { padding: 16px; } .euro { font-size: 24px; } .meses { gap: 4px; } .meses div { font-size: 14px; } .meses b { font-size: 16px; }
+  .mete input { font-size: 32px; padding-left: 10px; }
+}
+@media print { body.negociar > :not(dialog) { display: none; } body.negociar dialog { position: static; margin: 0; box-shadow: none; width: 100%; max-width: none; max-height: none; } body.negociar .papel button, body.negociar .cerrar { display: none; } }

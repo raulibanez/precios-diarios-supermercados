@@ -1,0 +1,90 @@
+/* Base común de las cuatro herramientas. Cada una define sus colores y su letra. */
+:root { --papel: #fff; --tinta: #1b1b1f; --tinta-2: #55565e; --tinta-3: #777883; --regla: #e1e2e6; --fondo: #f5f5f7; --marca: #1b1b1f; --etiqueta: #ffd60a; --sube: #c0301c; --baja: #187a48; --g1: var(--marca); --g2: #a3a6b0; }
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--fondo); color: var(--tinta); -webkit-font-smoothing: antialiased; line-height: 1.45; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+a { color: inherit; text-underline-offset: 3px; }
+img { display: block; }
+table { border-collapse: collapse; width: 100%; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--foco, var(--marca)); outline-offset: 2px; }
+.solo-lector { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* barra común */
+.barra { position: sticky; top: 0; z-index: 50; background: #000; color: #fff; font: 500 13px/1.3 "Archivo", system-ui, sans-serif; }
+.barra > div { display: flex; align-items: center; gap: 4px 22px; min-height: 38px; padding: 0 20px; }
+.barra a { color: #fff; text-decoration: none; white-space: nowrap; }
+.barra a:first-child { font-weight: 700; }
+.barra nav { display: flex; gap: 2px; }
+.barra nav a { padding: 9px 11px 10px; color: #bdbdc4; }
+.barra nav a:hover { color: #fff; }
+.barra nav a[aria-current] { color: #000; background: var(--etiqueta); font-weight: 700; }
+.barra p { margin-left: auto; color: #fff; }
+.barra p span { color: #bdbdc4; }
+.barra button { border: 0; background: none; color: #fff; padding: 8px 0; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; white-space: nowrap; }
+.barra .breve { display: none; }
+.barra select { background: #2a2a2e; color: #fff; border: 0; border-radius: 4px; padding: 5px 6px; display: none; font-weight: 600; max-width: 132px; }
+.barra :focus-visible { outline-color: var(--etiqueta); }
+@media (max-width: 860px) {
+  .barra > div { padding: 0 12px; gap: 4px 12px; min-height: 44px; }
+  .barra nav, .barra p span, .barra .largo { display: none; }
+  .barra .breve { display: inline; }
+  .barra select { display: block; max-width: 130px; }
+  .barra { font-size: 12px; }
+  .barra > div { gap: 4px 10px; justify-content: space-between; }
+  .barra p { margin: 0; white-space: nowrap; }
+}
+
+/* etiqueta de precio: el único elemento gráfico que comparten todas */
+.tag { display: inline-flex; align-items: flex-start; background: var(--etiqueta); color: #000; font-family: "Archivo", system-ui, sans-serif; font-stretch: 72%; font-weight: 800; line-height: 0.9; padding: 0.14em 0.2em 0.1em; border-radius: 0.09em; white-space: nowrap; letter-spacing: -0.01em; }
+.tag i { font-style: normal; font-size: 0.5em; line-height: 1; margin-top: 0.08em; }
+.tag small { font-size: 0.28em; font-stretch: 100%; font-weight: 700; align-self: flex-end; margin: 0 0 0.35em 0.35em; line-height: 1; letter-spacing: 0; }
+
+.logo { width: 24px; height: 24px; object-fit: contain; border-radius: 5px; flex: none; }
+.logo.letra { display: inline-grid; place-items: center; background: #2f3138; color: #fff; font: 800 12px/1 "Archivo", sans-serif; }
+
+/* diálogo */
+dialog.hoja { border: 0; padding: 0; width: min(760px, calc(100vw - 24px)); max-height: min(88vh, 900px); border-radius: var(--radio, 10px); color: var(--tinta); background: var(--papel); box-shadow: 0 24px 80px rgb(0 0 0 / 0.35); }
+dialog.hoja::backdrop { background: rgb(0 0 0 / 0.5); }
+dialog.hoja > header { position: sticky; top: 0; z-index: 2; display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 22px 26px 12px; background: var(--papel); }
+dialog.hoja > header h2 { font-size: 23px; line-height: 1.2; }
+dialog.hoja > div { padding: 4px 26px 28px; }
+.cerrar { border: 0; background: var(--fondo); width: 38px; height: 38px; border-radius: 50%; font-size: 17px; line-height: 1; flex: none; }
+.cerrar:hover { background: var(--regla); }
+.falta { display: grid; gap: 18px; font-size: 16px; }
+.falta h3 { font-size: 15px; margin-bottom: 3px; }
+.falta .hueco { background: var(--etiqueta); color: #000; padding: 14px 16px 16px; border-radius: 6px; }
+.falta details { border-top: 1px solid var(--regla); padding-top: 12px; font-size: 14px; color: var(--tinta-2); }
+.falta summary { cursor: pointer; font-weight: 600; color: var(--tinta); }
+.falta li { margin-top: 8px; }
+
+/* gráficos */
+.graf svg { display: block; }
+.graf text { font-size: 12px; fill: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.graf .rej { stroke: var(--regla); }
+.graf .eje { stroke: var(--g2); }
+.graf .hito { stroke: var(--tinta-3); }
+.graf .fin { font-size: 13px; font-weight: 600; paint-order: stroke; stroke: var(--papel); stroke-width: 4px; }
+.graf .fin.f { fill: var(--tinta); font-weight: 700; }
+.graf .guia { stroke: var(--tinta-3); }
+.mapa svg { display: block; width: 100%; height: auto; }
+.mapa .p { stroke: var(--papel); stroke-width: 1; cursor: pointer; }
+.mapa .p:hover { stroke: var(--tinta); stroke-width: 2; }
+.mapa .s1 { fill: none; stroke: #000; stroke-width: 5; pointer-events: none; }
+.mapa .s2 { fill: none; stroke: var(--etiqueta); stroke-width: 2.4; pointer-events: none; }
+.mapa .b { fill: none; stroke: var(--g2); }
+.escala { display: flex; margin-top: 8px; }
+.escala span { flex: 1; font-size: 12px; color: var(--tinta-2); font-variant-numeric: tabular-nums; }
+.escala i { display: block; height: 10px; margin: 0 2px 4px 0; }
+.tip { position: fixed; z-index: 100; pointer-events: none; background: #000; color: #fff; border-radius: 5px; padding: 8px 11px; font-size: 13px; line-height: 1.5; max-width: 300px; }
+.tip b { display: block; }
+.tip div { display: flex; gap: 7px; align-items: center; }
+.tip i { width: 12px; height: 3px; flex: none; }
+.tip span { color: #c9c9cf; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; } }
+@media print { .barra, .no-imprimir { display: none !important; } body { background: #fff; } }

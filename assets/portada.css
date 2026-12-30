@@ -1,0 +1,45 @@
+/* Portada: una etiqueta de lineal y las cuatro herramientas, cada una con su color y su letra */
+body { background: #fff; color: #000; font: 400 18px/1.5 "Archivo", system-ui, sans-serif; }
+.hero { background: var(--etiqueta); }
+.hero > div, .hoy, footer p { max-width: 1360px; margin: 0 auto; padding-left: 40px; padding-right: 40px; }
+.hero > div { padding-top: 26px; padding-bottom: 150px; display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); grid-template-rows: auto 1fr auto; gap: 0 60px; align-items: end; }
+.marca { grid-column: 1 / -1; font-weight: 800; font-size: 19px; margin-bottom: 46px; }
+.hero h1, .gana h2, .hoy h2 { word-spacing: 0.07em; }
+.hero h1 { font-size: clamp(52px, 8.6vw, 132px); font-stretch: 64%; font-weight: 800; line-height: 0.88; letter-spacing: -0.015em; text-wrap: balance; grid-row: 2 / span 2; }
+.lema { font-size: 19px; max-width: 44ch; font-weight: 500; }
+.sello { background: #000; color: #fff; padding: 12px 16px; margin-top: 20px; font-weight: 600; font-size: 16px; max-width: 44ch; }
+.cuatro { max-width: 1400px; margin: -96px auto 0; padding: 0 20px; display: grid; grid-template-columns: repeat(12, 1fr); gap: 16px; }
+.h { position: relative; display: flex; flex-direction: column; height: 620px; overflow: hidden; text-decoration: none; padding: 32px 36px 0; }
+.h h2 { font-size: 44px; line-height: 1.02; letter-spacing: -0.01em; }
+.h p { font-size: 18px; max-width: 42ch; margin-top: 8px; line-height: 1.4; }
+.abrir { display: inline-block; margin-top: 16px; font-weight: 700; font-size: 17px; padding: 10px 18px; background: var(--b, #fff); color: var(--bt, #000); }
+.h:hover .abrir { background: var(--etiqueta); color: #000; }
+.h .cap { position: relative; flex: 1; margin-top: 28px; min-height: 0; }
+.h .cap img { position: absolute; top: 0; left: 0; height: auto; box-shadow: 0 14px 44px rgb(0 0 0 / 0.3); transition: transform 0.35s ease-out; }
+.h:hover .cap img { transform: translateY(-8px); }
+.con { grid-column: span 5; background: #4a1942; color: #fff; border-radius: 30px; } .con h2 { font-family: "Gabarito"; } .con .abrir { border-radius: 99px; }
+.agr { grid-column: span 7; background: #33431b; color: #fff; border-radius: 8px; } .agr h2 { font: 700 54px/0.95 "Barlow Condensed"; } .agr .abrir { border-radius: 6px; }
+.sup { grid-column: span 7; background: #cfdde1; color: #10262d; --b: #0f3d4c; --bt: #fff; border-radius: 5px; } .sup h2 { font: 600 38px/1.05 "IBM Plex Sans"; } .sup .abrir { border-radius: 3px; }
+.gob { grid-column: span 5; background: #1a3a7a; color: #fff; } .gob h2 { font: 800 42px/1.02 "Public Sans"; letter-spacing: -0.025em; }
+.agr .cap img, .sup .cap img { width: 112%; } .gob .cap img { width: 150%; }
+.moviles img { width: 52%; max-width: 270px; border-radius: 26px; border: 6px solid #1c0817; } .moviles img:nth-child(2) { left: auto; right: 0; top: 44px; }
+.gana { max-width: 1360px; margin: 0 auto; padding: 110px 40px 0; display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0 60px; }
+.gana dl { margin: 0; } .gana dl > div { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 5fr); gap: 0 32px; padding: 18px 0; border-top: 1px solid var(--regla); } .gana dl > div:first-child { border-top: 0; padding-top: 6px; }
+.gana dt { font-size: 22px; font-weight: 700; line-height: 1.25; } .gana dd { margin: 0; font-size: 18px; line-height: 1.45; color: #3c3c42; max-width: 48ch; }
+.prueba { grid-column: 2; font-size: 18px; line-height: 1.5; max-width: 66ch; margin-top: 26px; font-weight: 500; }
+.pedido { font-size: 18px; line-height: 1.5; max-width: 66ch; margin-top: 44px; }
+.pedido + .pedido { margin-top: 18px; }
+.hoy { padding-top: 110px; padding-bottom: 100px; }
+.gana h2 { text-wrap: balance; }
+.gana h2, .hoy h2 { font-size: clamp(40px, 5.4vw, 80px); font-stretch: 66%; font-weight: 800; line-height: 0.95; letter-spacing: -0.01em; }
+.tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px; margin-top: 34px; } .tres h3 { font-size: 22px; } .tres p { margin-top: 6px; color: #3c3c42; max-width: 40ch; }
+.fin { font-size: 26px; line-height: 1.35; font-weight: 600; max-width: 40ch; margin-top: 56px; text-wrap: pretty; }
+.enl { display: flex; flex-wrap: wrap; gap: 14px 30px; align-items: center; margin-top: 26px; font-weight: 600; } .bot { background: #000; color: #fff; text-decoration: none; padding: 14px 22px; } .bot:hover { background: var(--etiqueta); color: #000; }
+footer { border-top: 1px solid var(--regla); } footer p { font-size: 14px; color: #55565e; padding-top: 24px; padding-bottom: 44px; max-width: 1360px; }
+@media (max-width: 1000px) {
+  .hero > div { grid-template-columns: minmax(0, 1fr); padding: 18px 20px 130px; } .hero h1, .gana h2, .hoy h2 { word-spacing: 0.07em; }
+.hero h1 { grid-row: auto; font-size: clamp(60px, 17vw, 120px); } .marca { margin-bottom: 26px; } .lema { margin-top: 22px; font-size: 18px; }
+  .cuatro { padding: 0 12px; } .h { grid-column: 1 / -1; padding: 26px 22px 0; height: 560px; } .agr, .sup { height: 480px; } .agr .cap img, .sup .cap img { width: 190%; } .gob .cap img { width: 180%; } .h h2 { font-size: 38px; } .agr h2 { font-size: 46px; } .sup h2 { font-size: 32px; } .gob h2 { font-size: 36px; }
+  .gana { padding: 72px 20px 0; grid-template-columns: minmax(0, 1fr); } .gana dl { margin-top: 22px; } .gana dl > div { grid-template-columns: minmax(0, 1fr); gap: 4px; padding: 14px 0; } .prueba { grid-column: 1; }
+  .hoy { padding: 72px 20px; } .tres { grid-template-columns: 1fr; gap: 26px; } .fin { font-size: 22px; } footer p { padding-left: 20px; padding-right: 20px; }
+}

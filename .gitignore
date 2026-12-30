@@ -1,0 +1,8 @@
+# Archivo local, no se publica
+privado/
+*.pdf
+
+# Sistema
+.DS_Store
+Thumbs.db
+desktop.ini
